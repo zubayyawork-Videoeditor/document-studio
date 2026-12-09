@@ -4,9 +4,8 @@
  * offline because every file is local.
  * CACHE_VERSION and ASSETS are refreshed by tools/build.mjs.
  */
-const CACHE_VERSION = 'bds-202612091412';
+const CACHE_VERSION = 'bds-202612091714';
 const ASSETS = [
-  "./",
   "index.html",
   "manifest.webmanifest",
   "dist/app.js",
@@ -32,14 +31,13 @@ const ASSETS = [
   "assets/icons/app-icon-192.png",
   "assets/icons/app-icon-512.png",
   "assets/icons/app-icon.svg",
-  "assets/images/.keep",
   "vendor/html-to-image.js",
   "vendor/jspdf.umd.min.js",
   "vendor/jszip.min.js"
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE_VERSION).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE_VERSION).then((c) => Promise.allSettled(ASSETS.map((a) => c.add(a)))) /* one missing file must not stop offline use */.then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {

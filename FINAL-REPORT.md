@@ -142,3 +142,10 @@ The browser tests click through the real app and check real files:
 | `tools/build.mjs` | Build script. |
 | `README.md` | Full user and developer guide. |
 | `FINAL-REPORT.md` | This report. |
+
+
+## Update 1.0.1 (2026-12-09)
+
+- **Header overlap in PDF/JPG fixed.** When the exported page wrapped the professional title differently from the screen (seen on a Windows PC), the contact line was drawn over the second line. Cause: the image library fixed every box to its on-screen height. A second patch in `vendor/html-to-image.js` ("BDS patch 2") now lets text boxes grow, and the header CSS wraps long titles safely. Verified with a simulated wider wrap (overlap before, clean after) and the full suites: P1 37/37, P2 39/39, P3 38/38, P4 40/40 (exports match the screen), P5 49/49, unit 10/10.
+- **Phones and tablets.** The editor no longer redraws the hidden A4 preview on every pause in typing on small screens (it draws when you open the Preview tab); the top bar uses a solid colour instead of a blur on small screens.
+- **GitHub Pages / installable app.** Works from a sub-folder address; the install manifest and offline cache now load before the setup wizard; a missing file no longer stops the offline cache. Checked: served from `/document-studio/`, installable (no manifest errors), reopens offline.

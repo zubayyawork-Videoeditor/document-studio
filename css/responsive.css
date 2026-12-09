@@ -1,0 +1,44 @@
+/* ---------- Responsive ---------- */
+@media (max-width: 1200px) {
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .quick { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .design-layout { grid-template-columns: minmax(0, 1fr) 300px; }
+}
+@media (max-width: 960px) {
+  .app, .app.sidebar-collapsed { grid-template-columns: 1fr; --sidebar-w: 264px; }
+  .sidebar { position: fixed; left: 0; top: 0; bottom: 0; width: var(--sidebar-w); transform: translateX(-100%); transition: transform .2s; box-shadow: var(--shadow-lg); }
+  .app.nav-open .sidebar { transform: none; }
+  .app.sidebar-collapsed .brand-text, .app.sidebar-collapsed .nav-label, .app.sidebar-collapsed .nav a span, .app.sidebar-collapsed .storage-text { display: initial; }
+  .app.sidebar-collapsed .nav a { justify-content: flex-start; }
+  .nav-scrim { position: fixed; inset: 0; background: rgba(37, 35, 42, .3); z-index: 25; display: none; }
+  .app.nav-open .nav-scrim { display: block; }
+  .btn.menu-btn { display: inline-flex; }
+  .collapse-btn { display: none !important; }
+  .topbar { padding: 0 var(--s4); }
+  .content { padding: var(--s5) var(--s4); }
+  .dash-cols, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .design-layout { grid-template-columns: minmax(0, 1fr); }
+  .sample-wrap { position: static; max-width: 360px; }
+}
+@media (max-width: 640px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat-wide { grid-column: span 2; }
+  .quick { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .form-grid, .form-grid-3 { grid-template-columns: 1fr; }
+  .form-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .form-grid .span-2 { grid-column: auto; }
+  .card-pad, .card-body { padding: var(--s4); }
+  .card-head, .card-foot { padding: var(--s3) var(--s4); }
+  .list-item { padding: var(--s3) var(--s4); flex-wrap: wrap; }
+  .modal-body { padding: var(--s4); }
+  h1 { font-size: 20px; }
+  .hide-sm { display: none !important; }
+}
+@media print {
+  .sidebar, .topbar, .toasts { display: none !important; }
+}
+
+/* Phones and tablets: a solid top bar scrolls far more smoothly than a blurred one */
+@media (max-width: 960px) {
+  .topbar { backdrop-filter: none; background: var(--c-bg, #F8F8FA); }
+}

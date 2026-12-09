@@ -4,7 +4,7 @@ A personal, local-first web app for creating quotations, invoices and payment
 receipts in Bangla and English. Everything runs in your browser on your own
 computer. Nothing is sent over the internet.
 
-**Current build: Phase 05 — complete first release (version 1.0.0)**
+**Current build: version 1.0.1** (1.0.0 plus: header text can no longer overlap in PDF/JPG exports, smoother on phones, ready for GitHub Pages)
 
 ---
 
@@ -30,6 +30,29 @@ served from a web address (for example `http://localhost`). A developer can run
 `npx serve .` inside the folder, open the address it prints and choose
 *Install* in the browser's address bar. This is optional: the double-clicked
 file already works offline.
+
+### Phone and tablet: host it on GitHub Pages
+
+Phones cannot open a double-clicked `index.html` from a zip. To use the app on
+a phone or tablet, put this folder on a web address. GitHub Pages is free:
+
+1. On github.com, create a new repository (for example `document-studio`).
+   Choose **Public** (free GitHub Pages needs a public repository; it holds
+   only the app's code, never your data).
+2. Click **Add file → Upload files**, drag in everything that is *inside* this
+   folder (index.html, css, js, dist, vendor, assets, manifest.webmanifest,
+   service-worker.js, …), then **Commit changes**.
+3. **Settings → Pages**: Source *Deploy from a branch*, branch `main`, folder
+   `/ (root)`, **Save**. After a minute the address appears, like
+   `https://your-name.github.io/document-studio/`.
+4. Open that address in Chrome on the phone, then menu ⋮ → **Add to Home
+   screen** / **Install app**. It then opens full screen and works offline.
+
+Your documents are stored in each browser separately: data on the computer
+does not appear on the phone by itself. Move it with **Backup → Download
+backup** on one device and **Restore** on the other. To update the app later,
+upload the new files over the old ones; open the app twice to get the new
+version.
 
 ## 2. Where your data is stored
 
